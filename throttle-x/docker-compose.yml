@@ -1,0 +1,46 @@
+services:
+
+  redis-a-primary:
+    image: redis
+    container_name: redis-a-primary
+    ports:
+      - "6379:6379"
+
+  redis-a-replica:
+    image: redis
+    container_name: redis-a-replica
+    command: redis-server --replicaof redis-a-primary 6379
+    ports:
+      - "6385:6379"
+    depends_on:
+      - redis-a-primary
+
+  redis-b-primary:
+    image: redis
+    container_name: redis-b-primary
+    ports:
+      - "6380:6379"
+
+  redis-b-replica:
+    image: redis
+    container_name: redis-b-replica
+    command: redis-server --replicaof redis-b-primary 6379
+    ports:
+      - "6386:6379"
+    depends_on:
+      - redis-b-primary
+
+  redis-c-primary:
+    image: redis
+    container_name: redis-c-primary
+    ports:
+      - "6381:6379"
+
+  redis-c-replica:
+    image: redis
+    container_name: redis-c-replica
+    command: redis-server --replicaof redis-c-primary 6379
+    ports:
+      - "6387:6379"
+    depends_on:
+      - redis-c-primary
